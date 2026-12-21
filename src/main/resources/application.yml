@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: release-notes-bot
+  threads:
+    virtual:
+      enabled: true   # @Async work and request handling run on Java 21 virtual threads
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true   # /actuator/health/liveness and /readiness for Kubernetes
+
+bot:
+  webhook-secret: ${GITHUB_WEBHOOK_SECRET:}
+  github:
+    api-url: ${GITHUB_API_URL:https://api.github.com}
+    token: ${GITHUB_TOKEN:}
+  slack-webhook-url: ${SLACK_WEBHOOK_URL:}
+  update-release-body: true
+  max-commits: 250
+  skip-labels:
+    - skip-changelog
+  fallback-section: Other changes
+  sections:
+    - title: Security
+      labels: [security]
+    - title: Features
+      labels: [feature, enhancement]
+    - title: Bug fixes
+      labels: [bug, fix]
+    - title: Performance
+      labels: [performance]
+    - title: Documentation
+      labels: [documentation, docs]
+    - title: Dependencies
+      labels: [dependencies]
