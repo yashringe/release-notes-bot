@@ -1,6 +1,6 @@
 # Build stage: compile and package the jar. Dependencies are resolved in their own layer so a
 # code-only change does not download the whole Maven repository again.
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.10.2-eclipse-temurin-27 AS build
 WORKDIR /src
 COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
